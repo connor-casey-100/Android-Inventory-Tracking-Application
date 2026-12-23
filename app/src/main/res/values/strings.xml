@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Inventory Tracking</string>
+    <string name="appName">Inventory Tracking App</string>
+    <string name="usernameHint">Username</string>
+    <string name="passwordHint">Password</string>
+    <string name="loginBtn">Login</string>
+    <string name="createAccountBtn">Create Account</string>
+    <string name="addItemTitle">Add New Item</string>
+    <string name="itemName">Item Name</string>
+    <string name="initQuantity">Initial Quantity</string>
+    <string name="saveItem">Save Item</string>
+    <string name="notificationsTitle">Notification Settings</string>
+    <string name="smsDescription">Receive automated SMS text messages when an item\'s inventory drops to zero.</string>
+    <string name="hintPhoneNum">Phone Number (Example: 0123456789)</string>
+    <string name="enableSMS">Enable SMS Alerts</string>
+    <string name="permissionDenied">Permission Denied. SMS alerts are disabled.</string>
+    <string name="notifSettings">Notification Settings</string>
+    <string name="fixPermission">Open Settings to Enable SMS</string>
+    <string name="go_back">Go Back</string>
+    <string name="addNewItemButton">Add New Item</string>
+    <string name="buttonSortQty">Sort by Quantity</string>
+    <string name="buttonSortName">Sort by Name</string>
+</resources>

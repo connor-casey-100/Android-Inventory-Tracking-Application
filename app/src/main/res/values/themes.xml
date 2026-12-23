@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme, updated to Material Design 3. -->
+    <style name="Theme.InventoryTracking" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/design_default_color_primary</item>
+        <item name="colorSecondary">@color/design_default_color_secondary</item>
+        <item name="android:statusBarColor">?android:attr/colorBackground</item>
+    </style>
+</resources>
