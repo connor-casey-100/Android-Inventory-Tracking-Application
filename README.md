@@ -1,34 +1,28 @@
 # Android Inventory Tracking Application
 
-An Android app for managing inventory items locally using SQLite, with user authentication and an SMS alert settings screen.
+This is an Android app I first built for **CS 360 (Mobile Architecture and Programming)** and later upgraded as a personal project. At first, it was just a basic local tracker with SQLite and SMS alerts when stock hit zero. Now it's split up better, faster to search and sort, and safer with logins.
 
-This project started in **CS 360: Mobile Architecture and Programming** and was later refactored to improve its code structure, performance, and security.
+## What It Does
 
-## Features
-- **Local Inventory Management:** Add, update, and track inventory items using an on-device SQLite database.
-- **SMS Settings & Permission Flow:** Configure a 10-digit phone number, toggle SMS alerts in `SharedPreferences`, and request/manage `SEND_SMS` runtime permissions (outgoing SMS dispatch is not yet wired up in `SmsSettingsActivity`).
-- **Fast Search & Sorting:** Search items quickly in memory and sort your inventory list by item name or quantity.
-- **User Authentication:** Login flow using SHA-256 hashing with per-user salts instead of plaintext storage.
-- **Modern UI:** Updated screens built with Material Design 3 components.
+* Lets users sign up and log in with local accounts.
+* Shows inventory items in a grid where you can add new items, bump quantities up or down, and delete items.
+* Supports SMS out-of-stock alerts (when enabled and permitted on the device).
+* Lets you search and sort items on the screen instead of digging through everything manually.
 
-## What I Improved (and Why)
+## What Changed in the Capstone Upgrades
 
-### 1. Code Structure & UI
-- Refactored the codebase using **Model-View-Controller (MVC)** to separate UI screens from app logic and data handling.
-- Updated components to follow **Material Design 3** guidelines, including `activity_sms_settings.xml` and `SmsSettingsActivity`.
-
-### 2. Performance & Sorting
-- Added an in-memory **`InventoryCache`** backed by a `HashMap` to reduce repeated disk reads and support **O(1)** lookups.
-- Built an **`InventorySorter`** class using a custom **QuickSort** algorithm (**O(n log n)** average time complexity) for sorting by name or quantity.
-
-### 3. Database & Security
-- Replaced plaintext password storage with **SHA-256 hashing** and unique **16-byte salts** generated with `SecureRandom`.
-- Split database queries into dedicated DAOs (**`UserDao`** and **`InventoryDao`**).
+* **Software Engineering & Design:** Moved logic out of large Activity files toward an MVC setup and updated the UI to Material Design 3.
+* **Data Structures & Algorithms:** Added an `InventoryCache` (using a `HashMap`) for fast *O*(1) lookups and an `InventorySorter` (using QuickSort, roughly *O*(*n* log *n*) on average) to sort by name or quantity.
+* **Databases & Security:** Switched away from plain-text passwords to SHA-256 hashing with a random 16-byte salt (`SecureRandom`), and split database calls into `UserDao` and `InventoryDao`.
 
 ## Tech Stack
-- **Language:** Java
-- **Platform:** Android Studio
-- **Database:** SQLite, `SharedPreferences`
-- **UI:** Material Design 3, ConstraintLayout
-- **Architecture:** MVC, DAO pattern
-- **Security:** SHA-256, `SecureRandom` (16-byte salted hashing), runtime permission checks
+
+* Android (Java)
+* SQLite
+* RecyclerView & Material Design 3
+
+## How to Run It
+
+1. Clone the repo and open it in Android Studio.
+2. Let Gradle sync.
+3. Run it on an emulator or Android device.
